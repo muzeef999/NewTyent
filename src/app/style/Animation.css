@@ -47,3 +47,14 @@
     border-radius: 20px;
   }
 }
+
+@media (max-height: 750px) {
+  .customModal .modal-dialog {
+    max-width: 440px !important;
+    margin: 8px auto !important;
+  }
+
+  .customModal .modal-content {
+    border-radius: 18px;
+  }
+}

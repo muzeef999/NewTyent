@@ -375,7 +375,7 @@
   color: #22c55e;
 }
 
-/* --- Responsive --- */
+/* --- Responsive: small width --- */
 @media (max-width: 480px) {
   .header {
     padding: 20px 16px 14px;
@@ -413,5 +413,106 @@
 
   .trustSub {
     font-size: 8px;
+  }
+}
+
+/* --- Responsive: small laptop / short viewport --- */
+@media (max-height: 750px) {
+  .header {
+    padding: 14px 18px 10px;
+  }
+
+  .brandRow {
+    margin-bottom: 4px;
+  }
+
+  .brandName {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+
+  .brandSub {
+    font-size: 8px;
+  }
+
+  .demoBadge {
+    font-size: 8px;
+    padding: 3px 8px;
+    margin-bottom: 6px;
+  }
+
+  .headerTitle {
+    font-size: 16px;
+    margin: 0 0 4px;
+    line-height: 1.2;
+  }
+
+  .headerSub {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .productImg {
+    max-height: 100px;
+  }
+
+  .formBody {
+    padding: 12px 18px 10px;
+  }
+
+  .fieldLabel {
+    font-size: 9px;
+    margin-bottom: 3px;
+  }
+
+  .inputGroup {
+    margin-bottom: 8px;
+  }
+
+  .input {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .consent {
+    font-size: 10px;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+
+  .submitBtn {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .privacyNote {
+    font-size: 10px;
+    margin: 8px 0 0;
+  }
+
+  .divider {
+    margin: 8px 0;
+  }
+
+  .trustIcon {
+    display: none;
+  }
+
+  .trustTitle {
+    font-size: 10px;
+  }
+
+  .trustSub {
+    font-size: 8px;
+  }
+
+  .ratingRow {
+    margin-top: 8px;
+    padding-bottom: 2px;
+  }
+
+  .errorText {
+    margin: -6px 0 6px 14px;
+    font-size: 10px;
   }
 }
