@@ -49,6 +49,13 @@ export async function middleware(request) {
     return NextResponse.redirect(url, 308);
   }
 
+  // Public pages that Vercel's case-insensitive matcher may accidentally trigger
+  // If the path is a lowercase public page (redirect destination), skip auth and pass through
+  const publicPages = new Set(Object.values(caseRedirects));
+  if (publicPages.has(url.pathname)) {
+    return NextResponse.next();
+  }
+
   // ✅ Handle preflight OPTIONS request
   if (request.method === 'OPTIONS') {
     const preflightHeaders = { ...corsOptions };
