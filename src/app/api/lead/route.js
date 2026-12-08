@@ -1,38 +1,108 @@
 import connect from "@/app/lib/mongoDB"
 import Lead from "@/models/Leads";
 
+
 export const POST = async (request) => {
   try {
-    await connect();
-
     const body = await request.json();
 
-    const { name, email, number, location, message, assignedTo, status } = body;
+    const { name, number, location } = body;
 
-    if (!name || !email || !number || !location || !message) {
-      return new Response(JSON.stringify({ error: "All fields are required." }), {
-        status: 400,
-      });
+    // Validate required fields
+    if (
+      typeof name !== "string" ||
+      typeof number !== "string" ||
+      typeof location !== "string" ||
+      !name.trim() ||
+      !number.trim() ||
+      !location.trim()
+    ) {
+      return Response.json(
+        {
+          success: false,
+          error: "Name, mobile number and city are required.",
+        },
+        { status: 400 }
+      );
     }
 
-  
+    // Validate Indian mobile number
+    const numberRegex = /^[6-9]\d{9}$/;
+
+    if (!numberRegex.test(number.trim())) {
+      return Response.json(
+        {
+          success: false,
+          error: "Enter a valid 10-digit mobile number.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // Connect to MongoDB
+    await connect();
+
+    // Create new lead
     const newLead = new Lead({
-      name,
-      email,
-      number,
-      location,
-      message,
+      name: name.trim(),
+      number: number.trim(),
+      location: location.trim(),
     });
 
-  
+    // Save lead
     await newLead.save();
 
-    return new Response(JSON.stringify({ message: "Lead created successfully!" }), {
-      status: 201,
-    });
+    // Success response
+    return Response.json(
+      {
+        success: true,
+        message: "Lead created successfully!",
+      },
+      { status: 201 }
+    );
+
   } catch (error) {
-    return new Response(
-      JSON.stringify({ error: "Something went wrong: " + error.message }),
+    console.error("Lead creation failed:", error);
+
+    // Invalid JSON
+    if (error instanceof SyntaxError) {
+      return Response.json(
+        {
+          success: false,
+          error: "Invalid request data.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // Mongoose validation error
+    if (error.name === "ValidationError") {
+      return Response.json(
+        {
+          success: false,
+          error: "Lead validation failed.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // MongoDB duplicate key error
+    if (error.code === 11000) {
+      return Response.json(
+        {
+          success: false,
+          error: "Duplicate lead information.",
+        },
+        { status: 409 }
+      );
+    }
+
+    // Internal server error
+    return Response.json(
+      {
+        success: false,
+        error: "Unable to create lead. Please try again.",
+      },
       { status: 500 }
     );
   }
