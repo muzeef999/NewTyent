@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import axios from "axios";
@@ -19,12 +19,25 @@ import {
   FaGlobeAmericas,
   FaShieldAlt,
   FaAward,
+  FaHome,
 } from "react-icons/fa";
 
 import { IoLogoInstagram } from "react-icons/io5";
+import hybridCountertopPouring from "@/asserts/hybrid/hybrid-countertop-pouring-bright.webp";
 import styles from "./DemoForm.module.css";
 
 const FormOnly = ({ onClose }) => {
+  const fieldId = useId();
+  const closeButton = onClose && (
+    <button
+      type="button"
+      className={styles.closeBtn}
+      onClick={onClose}
+      aria-label="Close demo form"
+    >
+      &times;
+    </button>
+  );
   const [inputdata, setInput] = useState({
     name: "",
     number: "",
@@ -142,6 +155,7 @@ const FormOnly = ({ onClose }) => {
   if (submitted) {
     return (
       <div className={styles.successWrap}>
+        {closeButton}
         <FaCheckCircle size={60} color="#22c55e" />
 
         <h3 className={styles.successTitle}>
@@ -199,70 +213,94 @@ const FormOnly = ({ onClose }) => {
   }
 
   return (
-    <div className={styles.demoForm}>
-      {/* Close Button */}
-      <button
-        type="button"
-        className={styles.closeBtn}
-        onClick={onClose}
-        aria-label="Close"
-      >
-        &times;
-      </button>
+    <div className={onClose ? `${styles.demoForm} ${styles.popup}` : styles.demoForm}>
+      {closeButton}
 
-      {/* Header */}
-      <div className={styles.header}>
-        <div className={styles.headerContent}>
-          <div className={styles.headerText}>
-            {/* Brand */}
-            <div className={styles.brandRow}>
-              <span className={styles.brandName}>
-                TYENT
-              </span>
-
-              <span className={styles.brandSub}>
-                WATER IONIZER
-              </span>
-            </div>
-
-            {/* Badge */}
-            <span className={styles.demoBadge}>
-              FREE HOME DEMO
-            </span>
-
-            {/* Title */}
-            <h3 className={styles.headerTitle}>
-              Experience{" "}
-              <span className={styles.highlight}>
-                Tyent water
-              </span>{" "}
-              in your own kitchen
-            </h3>
-
-            <p className={styles.headerSub}>
-              A Tyent expert will show you all 7 water
-              types, at no cost.
+      {onClose ? (
+        <div className={styles.campaign}>
+          <span className={styles.campaignBadge}>
+            Free home demo
+          </span>
+          <h2 className={styles.campaignTitle}>
+            Best Selling<br />
+            <span>Water Ionizer</span> in USA
+          </h2>
+          <div className={styles.campaignDetails}>
+            <p className={styles.campaignDescription}>
+              <FaGlobeAmericas aria-hidden="true" />
+              <span>USFDA, KFDA, GMP &amp; <strong>ISO 13485</strong> certified</span>
+            </p>
+            <p className={styles.campaignDescription}>
+              <FaHome aria-hidden="true" />
+              <span>Experience Tyent with a <strong>live demo</strong> at your doorstep.</span>
             </p>
           </div>
+          <Image
+            src={hybridCountertopPouring}
+            alt="Tyent Hybrid countertop water ionizer dispensing water into a glass"
+            sizes="(min-width: 900px) 340px, 300px"
+            className={styles.campaignProduct}
+          />
+        </div>
+      ) : (
+        <div className={styles.header}>
+          <div className={styles.headerContent}>
+            <div className={styles.headerText}>
+              {/* Brand */}
+              <div className={styles.brandRow}>
+                <span className={styles.brandName}>
+                  TYENT
+                </span>
 
-          <div className={styles.headerImg}>
-            <Image
-              src="/explore/nmp5-collection.webp"
-              alt="Tyent NMP Water Ionizer"
-              width={120}
-              height={150}
-              className={styles.productImg}
-            />
+                <span className={styles.brandSub}>
+                  WATER IONIZER
+                </span>
+              </div>
+
+              {/* Badge */}
+              <span className={styles.demoBadge}>
+                FREE HOME DEMO
+              </span>
+
+              {/* Title */}
+              <h3 className={styles.headerTitle}>
+                Experience{" "}
+                <span className={styles.highlight}>
+                  Tyent water
+                </span>{" "}
+                in your own kitchen
+              </h3>
+
+              <p className={styles.headerSub}>
+                A Tyent expert will show you all 7 water
+                types, at no cost.
+              </p>
+            </div>
+
+            <div className={styles.headerImg}>
+              <Image
+                src="/explore/nmp5-collection.webp"
+                alt="Tyent NMP Water Ionizer"
+                width={120}
+                height={150}
+                className={styles.productImg}
+              />
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Form */}
       <div className={styles.formBody}>
+        {onClose && (
+          <div className={styles.mobileBadge}>
+            <FaHome aria-hidden="true" /> Free home demo
+          </div>
+        )}
         <form onSubmit={handleSubmit} noValidate>
           {/* Full Name */}
           <label
-            htmlFor="demo-name"
+            htmlFor={`${fieldId}-name`}
             className={styles.fieldLabel}
           >
             FULL NAME{" "}
@@ -277,7 +315,7 @@ const FormOnly = ({ onClose }) => {
             <FaUser className={styles.inputIcon} />
 
             <input
-              id="demo-name"
+              id={`${fieldId}-name`}
               type="text"
               name="name"
               placeholder="Your name"
@@ -299,7 +337,7 @@ const FormOnly = ({ onClose }) => {
 
           {/* Mobile Number */}
           <label
-            htmlFor="demo-number"
+            htmlFor={`${fieldId}-number`}
             className={styles.fieldLabel}
           >
             MOBILE NUMBER{" "}
@@ -330,7 +368,7 @@ const FormOnly = ({ onClose }) => {
             <div className={styles.phoneDivider} />
 
             <input
-              id="demo-number"
+              id={`${fieldId}-number`}
               type="tel"
               name="number"
               inputMode="numeric"
@@ -354,7 +392,7 @@ const FormOnly = ({ onClose }) => {
 
           {/* City */}
           <label
-            htmlFor="demo-location"
+            htmlFor={`${fieldId}-location`}
             className={styles.fieldLabel}
           >
             CITY{" "}
@@ -373,7 +411,7 @@ const FormOnly = ({ onClose }) => {
             />
 
             <input
-              id="demo-location"
+              id={`${fieldId}-location`}
               type="text"
               name="location"
               placeholder="e.g. Hyderabad"
@@ -423,7 +461,7 @@ const FormOnly = ({ onClose }) => {
                 &nbsp;&nbsp;Booking...
               </>
             ) : (
-              <>Book my free demo &rarr;</>
+              <>{onClose ? "Book Your Free Home Demo" : "Book my free demo"} &rarr;</>
             )}
           </button>
         </form>
@@ -451,7 +489,7 @@ const FormOnly = ({ onClose }) => {
             />
 
             <span className={styles.trustTitle}>
-              123+ countries
+              {onClose ? "123+ Countries" : "123+ countries"}
             </span>
 
             <span className={styles.trustSub}>
@@ -481,7 +519,7 @@ const FormOnly = ({ onClose }) => {
             />
 
             <span className={styles.trustTitle}>
-              3 + 15 years
+              {onClose ? "3 + 15 Years" : "3 + 15 years"}
             </span>
 
             <span className={styles.trustSub}>
@@ -503,7 +541,7 @@ const FormOnly = ({ onClose }) => {
           </div>
 
           <span className={styles.ratingText}>
-            <strong>4.9/5</strong> from 150 Google reviews
+            <strong>4.9/5</strong> from {onClose ? <strong className={styles.reviewCount}>865</strong> : "150"} Google reviews
           </span>
         </div>
       </div>

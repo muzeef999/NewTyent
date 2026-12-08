@@ -123,7 +123,8 @@ export default function ClientComponent({ children, session, footer }) {
               onHide={() => setShowModal(false)}
               centered
               scrollable
-                className="animate-modal customModal"
+              aria-label="Free home demo"
+              className="animate-modal customModal"
             >
               <Modal.Body className="p-0">
                 <FormOnly onClose={() => setShowModal(false)} />

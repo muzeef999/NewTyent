@@ -375,6 +375,261 @@
   color: #22c55e;
 }
 
+.popup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 32px);
+  padding: 42px clamp(22px, 3.5vw, 48px) 62px;
+  background: #082747 url("/demo-background-desktop-counter.webp") center bottom / cover no-repeat;
+}
+
+.campaign {
+  min-width: 0;
+  align-self: end;
+}
+
+.campaignBadge,
+.mobileBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.campaignBadge {
+  background: linear-gradient(#188f48, #00602e);
+  border: 1px solid #b9ed7a;
+  color: #fff;
+}
+
+.campaignTitle {
+  margin: 12px 0;
+  font-size: clamp(27px, 3.6vw, 43px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  color: #fff;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px #082747;
+}
+
+.campaignTitle span,
+.campaignDescription strong {
+  color: #37eaff;
+}
+
+.campaignDetails {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 2px solid #32d8f6;
+}
+
+.campaignDescription {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.45;
+  text-shadow: 0 1px 8px #082747;
+}
+
+.campaignDescription svg {
+  flex: none;
+  font-size: 21px;
+}
+
+.campaignProduct {
+  display: block;
+  width: min(90%, 340px);
+  height: auto;
+  margin: 12px auto 0 0;
+  filter: drop-shadow(0 12px 12px rgb(4 24 42 / 38%));
+}
+
+.popup .closeBtn {
+  top: 6px;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  background: #073357;
+}
+
+.popup .closeBtn:hover {
+  background: #10517b;
+}
+
+.popup .formBody {
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 26px;
+  background: linear-gradient(150deg, rgb(229 246 255 / 96%), rgb(251 254 255 / 95%));
+  box-shadow: 0 12px 35px rgb(5 38 68 / 25%), inset 0 0 12px #fff;
+  color: #102044;
+}
+
+.mobileBadge {
+  display: none;
+}
+
+.popup .fieldLabel {
+  color: #102044;
+  font-size: 11px;
+}
+
+.popup .inputGroup {
+  background: rgb(255 255 255 / 80%);
+  border-color: #a9bbcd;
+  border-radius: 12px;
+}
+
+.popup .inputGroup:focus-within {
+  border-color: #0969aa;
+  box-shadow: 0 0 0 2px #8bd9f4;
+}
+
+.popup .input {
+  min-width: 0;
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.popup .input::placeholder,
+.popup .consent,
+.popup .trustSub,
+.popup .ratingText {
+  color: #4e5b71;
+}
+
+.popup .submitBtn {
+  min-height: 46px;
+  padding-inline: 10px;
+  background: linear-gradient(#0962a2, #031c42);
+  box-shadow: 0 3px 0 #008bd0, 0 7px 18px rgb(7 95 155 / 24%);
+  font-size: clamp(13px, 1.6vw, 17px);
+}
+
+.popup .privacyNote {
+  color: #087739;
+  text-align: center;
+}
+
+.popup .lockIcon {
+  flex: none;
+}
+
+.popup .divider {
+  background: #ccd9e5;
+}
+
+.popup .trustRow {
+  gap: 0;
+}
+
+.popup .trustBadge {
+  min-width: 0;
+  padding-inline: 4px;
+}
+
+.popup .trustBadge + .trustBadge {
+  border-left: 1px solid #ccd9e5;
+}
+
+.popup .trustIcon {
+  display: block;
+}
+
+.popup .trustTitle {
+  color: #102044;
+}
+
+.popup .ratingRow {
+  flex-wrap: wrap;
+  padding: 6px;
+  border: 1px solid #d3e0e9;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 58%);
+}
+
+.popup .reviewCount {
+  color: #064cb0;
+}
+
+@media (max-width: 767px) {
+  .popup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 28px 12px 42px;
+    background: #dff5ff url("/demo-background-mobile.webp") center / 100% 100% no-repeat;
+  }
+
+  .campaign {
+    padding: 8px 32px 0 6px;
+  }
+
+  .campaignTitle {
+    margin: 0 0 10px;
+    color: #081c43;
+    font-size: clamp(24px, 6.8vw, 34px);
+    text-wrap: initial;
+    text-shadow: 0 1px 8px #e8f8ff;
+  }
+
+  .campaignTitle span,
+  .campaignDescription strong {
+    color: #0067b2;
+  }
+
+  .campaignDetails {
+    padding-top: 8px;
+  }
+
+  .campaignDescription {
+    max-width: 320px;
+    color: #102044;
+    font-size: 12px;
+    text-shadow: 0 1px 8px #e8f8ff;
+  }
+
+  .campaignBadge,
+  .campaignProduct {
+    display: none;
+  }
+
+  .mobileBadge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 14px;
+    background: linear-gradient(120deg, #034d92, #007b9d);
+    color: #fff;
+  }
+
+  .popup .formBody {
+    border-radius: 20px;
+  }
+
+  .popup .input {
+    padding-inline: 9px;
+  }
+
+  .popup .phonePrefix {
+    padding-left: 9px;
+  }
+
+  .popup .consent {
+    text-align: center;
+  }
+}
+
 /* --- Responsive: small width --- */
 @media (max-width: 480px) {
   .header {
