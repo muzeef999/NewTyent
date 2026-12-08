@@ -292,11 +292,6 @@ const FormOnly = ({ onClose }) => {
 
       {/* Form */}
       <div className={styles.formBody}>
-        {onClose && (
-          <div className={styles.mobileBadge}>
-            <FaHome aria-hidden="true" /> Free home demo
-          </div>
-        )}
         <form onSubmit={handleSubmit} noValidate>
           {/* Full Name */}
           <label
