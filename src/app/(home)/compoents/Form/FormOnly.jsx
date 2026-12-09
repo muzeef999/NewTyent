@@ -23,7 +23,7 @@ import {
 } from "react-icons/fa";
 
 import { IoLogoInstagram } from "react-icons/io5";
-import hybridCountertopPouring from "@/asserts/hybrid/hybrid-countertop-pouring-bright.webp";
+import hybridWallMountedDemo from "@/asserts/hybrid/hybrid-wall-mounted-quartz-mobile.webp";
 import styles from "./DemoForm.module.css";
 
 const FormOnly = ({ onClose }) => {
@@ -218,29 +218,31 @@ const FormOnly = ({ onClose }) => {
 
       {onClose ? (
         <div className={styles.campaign}>
-          <span className={styles.campaignBadge}>
-            Free home demo
-          </span>
-          <h2 className={styles.campaignTitle}>
-            Best Selling<br />
-            <span>Water Ionizer</span> in USA
-          </h2>
-          <div className={styles.campaignDetails}>
-            <p className={styles.campaignDescription}>
-              <FaGlobeAmericas aria-hidden="true" />
-              <span>USFDA, KFDA, GMP &amp; <strong>ISO 13485</strong> certified</span>
-            </p>
-            <p className={styles.campaignDescription}>
-              <FaHome aria-hidden="true" />
-              <span>Experience Tyent with a <strong>live demo</strong> at your doorstep.</span>
-            </p>
-          </div>
           <Image
-            src={hybridCountertopPouring}
-            alt="Tyent Hybrid countertop water ionizer dispensing water into a glass"
-            sizes="(min-width: 900px) 340px, 300px"
+            src={hybridWallMountedDemo}
+            alt="Tyent Hybrid mounted on a white quartz wall with gold veining above black cabinetry"
+            sizes="140px"
             className={styles.campaignProduct}
           />
+          <div className={styles.campaignCopy}>
+            <span className={styles.campaignBadge}>
+              Free home demo
+            </span>
+            <h2 className={styles.campaignTitle}>
+              Best Selling<br />
+              <span>Water Ionizer</span> in USA
+            </h2>
+            <div className={styles.campaignDetails}>
+              <p className={styles.campaignDescription}>
+                <FaGlobeAmericas aria-hidden="true" />
+                <span>USFDA, KFDA, GMP &amp; <strong>ISO 13485</strong> certified</span>
+              </p>
+              <p className={styles.campaignDescription}>
+                <FaHome aria-hidden="true" />
+                <span>Experience Tyent with a <strong>live demo</strong> at your doorstep.</span>
+              </p>
+            </div>
+          </div>
         </div>
       ) : (
         <div className={styles.header}>

@@ -381,12 +381,11 @@
   align-items: center;
   gap: clamp(16px, 2.5vw, 32px);
   padding: 42px clamp(22px, 3.5vw, 48px) 62px;
-  background: #082747 url("/demo-background-desktop-counter.webp") center bottom / cover no-repeat;
+  background: #f4f0e9;
 }
 
 .campaign {
   min-width: 0;
-  align-self: end;
 }
 
 .campaignBadge {
@@ -448,10 +447,10 @@
 
 .campaignProduct {
   display: block;
-  width: min(90%, 340px);
+  width: min(100%, 140px);
   height: auto;
-  margin: 12px auto 0 0;
-  filter: drop-shadow(0 12px 12px rgb(4 24 42 / 38%));
+  margin: 0 auto 8px;
+  border-radius: 12px;
 }
 
 .popup .closeBtn {
@@ -469,10 +468,10 @@
 .popup .formBody {
   min-width: 0;
   padding: clamp(16px, 2.4vw, 28px);
-  border: 1px solid rgb(255 255 255 / 90%);
+  border: 1px solid rgb(255 250 241 / 90%);
   border-radius: 26px;
-  background: linear-gradient(150deg, rgb(229 246 255 / 96%), rgb(251 254 255 / 95%));
-  box-shadow: 0 12px 35px rgb(5 38 68 / 25%), inset 0 0 12px #fff;
+  background: linear-gradient(150deg, rgb(255 251 243 / 94%), rgb(245 236 222 / 91%));
+  box-shadow: 0 12px 35px rgb(44 29 17 / 25%), inset 0 0 12px rgb(255 255 255 / 65%);
   color: #102044;
 }
 
@@ -483,7 +482,7 @@
 
 .popup .inputGroup {
   background: rgb(255 255 255 / 80%);
-  border-color: #a9bbcd;
+  border-color: #b5a797;
   border-radius: 12px;
 }
 
@@ -559,12 +558,38 @@
   color: #064cb0;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 900px) {
+  .popup {
+    /* Start the campaign copy beneath the countertop's back edge. */
+    --campaign-copy-start: 66%;
+    background: #1c1c1c url("/demo-wall-mounted-hybrid-quartz.webp") left var(--campaign-copy-start) / cover no-repeat;
+  }
+
+  .campaign {
+    align-self: stretch;
+    display: grid;
+    grid-template-rows: var(--campaign-copy-start) auto;
+    /* Extend the grid to the same vertical bounds as the kitchen image. */
+    margin-block: -42px -62px;
+  }
+
+  .campaignProduct {
+    display: none;
+  }
+
+  .campaignCopy {
+    grid-row: 2;
+    margin-top: -20px;
+    padding-top: 12px;
+    padding-bottom: 16px;
+  }
+}
+
+@media (width < 900px) {
   .popup {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     padding: 10px 10px 14px;
-    background: #dff5ff url("/demo-background-mobile.webp") center / 100% 100% no-repeat;
   }
 
   .campaign {
@@ -601,8 +626,7 @@
     font-size: 16px;
   }
 
-  .campaignBadge,
-  .campaignProduct {
+  .campaignBadge {
     display: none;
   }
 
