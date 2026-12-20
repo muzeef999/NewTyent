@@ -44,7 +44,6 @@ import ECO_UCE from "@/asserts/uce/ECO_UCE.webp"
 import JOGDail from "@/asserts/uce/JOGDail.webp"
 import ucerotate from "@/asserts/uce/ucerotate.webp"
 import dynamic from "next/dynamic";
-import Head from "next/head";
 
 const TrustedbyExperts = dynamic(() => import("@/app/(home)/(main_home_content)/TrustedbyExperts"), { ssr: false });
 
@@ -241,42 +240,6 @@ const page = () => {
 
      <h1 style={{ position: "absolute", width: "1px", height: "1px", padding: 0, margin: "-1px", overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 }}>Elevate Your Kitchen with Tyent UCE</h1>
 
-     {/* AMP Analytics Script */}
-      <Head>
-        <script
-          async
-          custom-element="amp-analytics"
-          src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"
-        />
-      </Head>
-
-      
-      {/* AMP Google Ads + GA + Conversion */}
-      <amp-analytics type="gtag" data-credentials="include">
-        <script type="application/json">
-          {`
-          {
-            "vars": {
-              "gtag_id": "G-T94BNYD8RB",
-              "config": {
-                "G-T94BNYD8RB": { "groups": "default" },
-                "AW-802308772": { "groups": "default" }
-              }
-            },
-            "triggers": {
-              "downloadConversion": {
-                "on": "click",
-                "selector": "#downloadBtn",
-                "vars": {
-                  "event_name": "conversion",
-                  "send_to": ["AW-802308772/gmjyCLODuIMYEKSFyf4C"]
-                }
-              }
-            }
-          }
-          `}
-        </script>
-      </amp-analytics>
     <div>
      
       <Container>

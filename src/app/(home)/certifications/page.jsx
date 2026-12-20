@@ -111,47 +111,11 @@ const CertificationsPage = () => {
   return (
 
     <>
-    
-    
       <Head>
         <title>Tyent Certifications: ISO, US FDA, KFDA and CE | Tyent India</title>
         <meta name="description" content="View Tyent's ISO 9001, ISO 13485, US FDA registration, KFDA, CE and RoHS documents for its water ionizers. See the full list." />
-        <script
-          async
-          custom-element="amp-analytics"
-          src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"
-        />
       </Head>
 
-      
-      {/* AMP Google Ads + GA + Conversion */}
-      <amp-analytics type="gtag" data-credentials="include">
-        <script type="application/json">
-          {`
-          {
-            "vars": {
-              "gtag_id": "G-T94BNYD8RB",
-              "config": {
-                "G-T94BNYD8RB": { "groups": "default" },
-                "AW-802308772": { "groups": "default" }
-              }
-            },
-            "triggers": {
-              "downloadConversion": {
-                "on": "click",
-                "selector": "#downloadBtn",
-                "vars": {
-                  "event_name": "conversion",
-                  "send_to": ["AW-802308772/gmjyCLODuIMYEKSFyf4C"]
-                }
-              }
-            }
-          }
-          `}
-        </script>
-      </amp-analytics>
-    
-    
         <div>
       <Header
         basic={headerData.basic}

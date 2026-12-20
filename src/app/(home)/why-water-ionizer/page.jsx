@@ -12,7 +12,6 @@ import minerals from "@/asserts/why ionizer/minerals.png";
 import purity from "@/asserts/why ionizer/purity.png";
 import hydrogenicon from "@/asserts/why ionizer/hydrogenicon.png";
 import "@/app/style/WhyDrinkTyentWater.css";
-import Head from "next/head";
 
 
 export const metadata = {
@@ -55,44 +54,6 @@ const page = () => {
 
   return (
     <>
-    
-      <Head>
-        <script
-          async
-          custom-element="amp-analytics"
-          src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"
-        />
-      </Head>
-
-      
-      {/* AMP Google Ads + GA + Conversion */}
-      <amp-analytics type="gtag" data-credentials="include">
-        <script type="application/json">
-          {`
-          {
-            "vars": {
-              "gtag_id": "G-T94BNYD8RB",
-              "config": {
-                "G-T94BNYD8RB": { "groups": "default" },
-                "AW-802308772": { "groups": "default" }
-              }
-            },
-            "triggers": {
-              "downloadConversion": {
-                "on": "click",
-                "selector": "#downloadBtn",
-                "vars": {
-                  "event_name": "conversion",
-                  "send_to": ["AW-802308772/gmjyCLODuIMYEKSFyf4C"]
-                }
-              }
-            }
-          }
-          `}
-        </script>
-      </amp-analytics>
-    
-    
     <div>
       <div className="container">
         <div

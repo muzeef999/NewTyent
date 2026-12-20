@@ -1,4 +1,5 @@
 "use client";
+import GoogleTag from "../GoogleTag";
 import { useState, useEffect } from "react";
 import DashboardBar from "./compoents/DashboardBar";
 import Sidebar from "./compoents/Sidebar";
@@ -23,6 +24,9 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang="en">
+      <head>
+        <GoogleTag />
+      </head>
       <body>
         <SessionProvider>
           <Provider store={store}>

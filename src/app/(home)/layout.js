@@ -1,9 +1,9 @@
+import GoogleTag from "../GoogleTag";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@/app/style/AppBar.css";
 import { Poppins } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import ClientComponent from "./(pages)/ClientComponent";
-import Script from "next/script";
 import Footer from "./compoents/Footer"; // ✅ correct import
 import LocalBusinessSchema from "./compoents/LocalBusinessSchema";
 
@@ -47,44 +47,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <GoogleTag />
+      </head>
       <body className={poppins.className}>
-        <Script id="gtag-init" strategy="lazyOnload">
-          {`
-            if (!['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
-              window.dataLayer = window.dataLayer || [];
-              window.gtag = function () { window.dataLayer.push(arguments); };
-              window.gtag('consent', 'default', {
-                ad_storage: 'denied',
-                ad_user_data: 'denied',
-                ad_personalization: 'denied'
-              });
-              window.gtag('js', new Date());
-              window.gtag('config', 'G-T94BNYD8RB', {
-                allow_google_signals: false,
-                allow_ad_personalization_signals: false
-              });
-              let adsConfigured = false;
-              window.reportTyentConversion = function () {
-                if (!adsConfigured) {
-                  window.gtag('set', 'ads_data_redaction', true);
-                  window.gtag('config', 'AW-802308772', {
-                    send_page_view: false,
-                    allow_ad_personalization_signals: false
-                  });
-                  adsConfigured = true;
-                }
-                window.gtag('event', 'conversion', {
-                  send_to: 'AW-802308772/gmjyCLODuIMYEKSFyf4C'
-                });
-              };
-              const analyticsScript = document.createElement('script');
-              analyticsScript.async = true;
-              analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-T94BNYD8RB';
-              document.head.appendChild(analyticsScript);
-            }
-          `}
-        </Script>
-
         <meta name="google-site-verification" content="z3xwnn_cAm4U6rIJG9TRTjD6sb2InabidPN8wDJfDHI" />
 
         {process.env.VERCEL === "1" && <SpeedInsights />}
