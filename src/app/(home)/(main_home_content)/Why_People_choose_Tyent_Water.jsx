@@ -57,9 +57,9 @@ const Why_People_choose_Tyent_Water = () => {
           />
 
           <div className="why-feature-content">
-            <h3 className="why-feature-title">
+            <h2 className="why-feature-title">
               Over 3,000+ scientific studies on over 170+ health conditions
-            </h3>
+            </h2>
 
             <p className="why-feature-text">
               Backed by 3000+ scientific studies worldwide, hydrogen-rich water

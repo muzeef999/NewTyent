@@ -106,7 +106,7 @@ export default function FeaturesSection() {
                 </div>
 
                 <div className="pt-3">
-                  <h6 className="fw-bold text-primary mb-2">{item.title}</h6>
+                  <h3 className="fw-bold text-primary mb-2" style={{ fontSize: "1rem" }}>{item.title}</h3>
                   <p>{item.desc}</p>
 
                   <ul className="ps-3 mb-0">

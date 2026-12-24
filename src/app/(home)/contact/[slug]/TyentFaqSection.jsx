@@ -70,7 +70,7 @@ const TyentFaqSection = () => {
             <Accordion flush className="faq-accordion">
               {faqItems.map((item, index) => (
                 <Accordion.Item eventKey={String(index)} key={item.question}>
-                  <Accordion.Header>
+                  <Accordion.Header as="h3">
                     <span className="faq-question">{item.question}</span>
                     <svg className="faq-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A90FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="6 9 12 15 18 9" />
@@ -86,7 +86,7 @@ const TyentFaqSection = () => {
             <Link className="demo-logo" href="/" aria-label="Tyent India home">
               <Logo />
             </Link>
-            <h3 className="demo-title">Book a Free Demo</h3>
+            <h2 className="demo-title">Book a Free Demo</h2>
             <p className="demo-copy">Your Healthy Upgrade is just a call away !</p>
             <Button onClick={openFormPopup} className="demo-button">
               Book a Free Call

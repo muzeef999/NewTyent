@@ -147,12 +147,12 @@ export default async function LocationPage({ params }) {
             <span className="d-block d-md-inline">Technology</span>
           </h2>
 
-          <h3
+          <h2
             style={{ fontSize: "clamp(18px, 2.5vw, 24px)", color: "#333", marginTop: "clamp(40px, 8vw, 85px)" }}
             className="fw-bold mb-4"
           >
             Advanced Health Protection with Doorstep Installation & Service
-          </h3>
+          </h2>
 
           <div className="mx-auto text-muted" style={{ maxWidth: "1200px", fontSize: "15px", lineHeight: "1.8" }}>
             <p className="mb-4">
@@ -219,9 +219,9 @@ export default async function LocationPage({ params }) {
         <div className="card border shadow-sm rounded-4 overflow-hidden mb-4">
           <div className="row g-0 align-items-stretch">
             <div className="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center">
-              <h3 className="fw-bold mb-4" style={{ color: "#0066ff", fontSize: "1.8rem" }}>
+              <h2 className="fw-bold mb-4" style={{ color: "#0066ff", fontSize: "1.8rem" }}>
                 Why Choose Tyent Water Ionizer in {locationName}?
-              </h3>
+              </h2>
 
               <p className="text-muted" style={{ fontSize: "15px", lineHeight: "1.7", color: "#4f4f4f" }}>
                 Tyent is a globally recognized pioneer in hydrogen-rich alkaline
@@ -264,22 +264,22 @@ export default async function LocationPage({ params }) {
         >
           <div className="text-center">
             <h2 className="bg-heading-text-two-main m-0">What Makes Tyent</h2>
-            <p className="contact-section-subtitle fw-semibold subtitle-tight mb-0">
+            <h2 className="contact-section-subtitle fw-semibold subtitle-tight mb-0">
               #1 Alkaline Water Ionizer in {locationName} ?
-            </p>
+            </h2>
           </div>
           <FeaturesCardContactUS />
         </div>
 
-          <h3 className="fw-bold subtitle-tight text-center" style={{ marginTop: 0 }}>
+          <h2 className="fw-bold subtitle-tight text-center" style={{ marginTop: 0 }}>
             Technical excellence with global availability
-          </h3>
+          </h2>
           <Video />
 
           <div className="contact-award-strip">
-            <h3 className="contact-award-strip-title mb-2" style={{ marginTop: 0 }}>
+            <h2 className="contact-award-strip-title mb-2" style={{ marginTop: 0 }}>
               Award-Winning Global Innovation
-            </h3>
+            </h2>
             <p className="contact-award-strip-text mb-0">
               Tyent has received multiple international awards for innovation,
               engineering excellence, and health technology breakthroughs,
@@ -354,7 +354,7 @@ export default async function LocationPage({ params }) {
       </div>
 
         <div className="section-spacing">
-          <h1
+          <h2
             className="text-center"
             style={{
               fontSize: "clamp(24px, 3vw, 3rem)",
@@ -362,9 +362,8 @@ export default async function LocationPage({ params }) {
               color: "#333",
             }}
           >
-            {" "}
             Our Valued Clients
-          </h1>
+          </h2>
           <br />
           <SlickSlider />
         </div>
