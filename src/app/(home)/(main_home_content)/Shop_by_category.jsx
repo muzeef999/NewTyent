@@ -9,18 +9,21 @@ const categories = [
     title: "Above-counter Ionizers",
     desc: "Sleek & modern design, easy-to-install",
     img: "/explore/nmp5-collection.webp",
+    alt: "Tyent NMP-7",
     link: "/counter-top-water-ionizers",
   },
   {
     title: "Under the counter ionizers",
     desc: "Ultra premium and aesthetically designed",
     img: "/explore/uce13-collection.webp",
+    alt: "under-counter-water-ionizers",
     link: "/under-counter-water-ionizers",
   },
   {
     title: "Filters",
     desc: "High-quality replacement filters",
     img: "/home/filter-white.png",
+    alt: "Filters",
     link: "/0.1-micron-filters",
   },
 ];
@@ -51,7 +54,7 @@ export default function ShopByCategory() {
             <Link href={item.link} prefetch={false} className="category-card text-center p-3 p-md-4 d-flex flex-column h-100 text-decoration-none">
               <Image
                 src={item.img}
-                alt=""
+                alt={item.alt}
                 width={400}
                 height={400}
                 sizes="(min-width: 1400px) 368px, (min-width: 1200px) 306px, (min-width: 992px) 246px, (min-width: 768px) 166px, (min-width: 576px) 380px, calc(85vw - 80px)"

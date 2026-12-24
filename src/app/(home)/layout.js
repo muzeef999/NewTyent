@@ -123,6 +123,9 @@ export default function RootLayout({ children }) {
         />
 
         <LocalBusinessSchema />
+        <Script id="dedup-jsonld" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
+          (function(){var s=document.querySelectorAll('script[type="application/ld+json"]'),seen=new Set();s.forEach(function(el){var t=el.textContent;if(seen.has(t))el.remove();else seen.add(t)})})();
+        `}} />
         <ClientComponent footer={<Footer />}>{children}</ClientComponent>
       </body>
     </html>

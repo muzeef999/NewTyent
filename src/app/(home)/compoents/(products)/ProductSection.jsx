@@ -109,7 +109,7 @@ const ProductSection = ({ products, specifications }) => {
                   <div style={{width:'100%', height:'auto'}}>
                   <Image 
                     src={item.src[currentIndex]}
-                    alt={`Product ${currentIndex + 1}`}
+                    alt={item.alt || `Product ${currentIndex + 1}`}
                     layout="responsive" priority
                     style={{ borderRadius: "22px", padding: "16px" }}
                   />
@@ -126,7 +126,7 @@ const ProductSection = ({ products, specifications }) => {
                     }
                     data-active={currentIndex === index} // Set the data-active attribute
                       src={img}
-                      alt={`Thumbnail ${index + 1}`}
+                      alt={item.alt ? `${item.alt} thumbnail ${index + 1}` : `Thumbnail ${index + 1}`}
                       key={index}
                       onClick={() => handleTab(index)} 
                       style={{ userSelect:'all', pointerEvents:'auto'}}

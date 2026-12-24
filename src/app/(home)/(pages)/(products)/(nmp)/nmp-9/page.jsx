@@ -17,6 +17,7 @@ import filterIndication from "@/asserts/nmp/filterIndication.webp";
 import AnimatedSVG from "@/app/(home)/compoents/(products)/AnimatedSVG";
 import Certifications from "@/app/(home)/compoents/Certifications";
 import ProductSection from "@/app/(home)/compoents/(products)/ProductSection";
+import Breadcrumb from "@/app/(home)/compoents/Breadcrumb";
 import leftIamge from "@/asserts/nmp/leftboost1.webp";
 import BoosttheBody from "../BoosttheBody";
 import PRODUCTNMP91 from "@/asserts/nmp/nmp911-product.webp";
@@ -189,6 +190,15 @@ const TyentNMP5 = () => {
   };
 
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tyent.co.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Tyent NMP-9", "item": "https://www.tyent.co.in/nmp-9" }
+    ]
+  };
+
   const productSchema = {
     "@context": "https://schema.org/",
     "@type": "Product",
@@ -215,6 +225,10 @@ const TyentNMP5 = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
     <div style={{width:'100% !important', overflow:'hidden !important'}}>
       <h1 style={{ position: "absolute", width: "1px", height: "1px", padding: 0, margin: "-1px", overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 }}>Tyent NMP-9 (9-Plate Alkaline Water Ionizer India)</h1>
@@ -232,6 +246,7 @@ const TyentNMP5 = () => {
               </a>
             </button>
       <Container>
+        <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Tyent NMP-9" }]} />
         <div className="section-spacing">
           <ProductSection products={products} specifications={specifications} />
         </div>

@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import Breadcrumb from "@/app/(home)/compoents/Breadcrumb";
 const Header = dynamic(() => import('../compoents/Header'), {ssr: false});
 const Loading = dynamic(()=> import("@/app/(home)/compoents/Loading"),{srr:false})
 const PaginationData = dynamic(() => import("../compoents/PaginationData"), { ssr: false, loading: () => <Loading />,});
@@ -29,6 +30,20 @@ const Page = async () => {
   try{
   // Static blogs only (API blogs removed)
   const sortedBlogs = [
+    {
+      slug: "how-does-a-water-ionizer-work",
+      title: "How Does a Water Ionizer Work? Electrolysis Explained Simply",
+      img: "/blog-how-does-a-water-ionizer-work.png",
+      username: "Tyent India",
+      createdAt: "2026-12-24T00:00:00.000Z",
+    },
+    {
+      slug: "hydrogen-rich-alkaline-water-benefits",
+      title: "Benefits of Drinking Hydrogen-Rich Alkaline Water: What Research Says",
+      img: "/blog-hydrogen-rich-alkaline-water-benefits.png",
+      username: "Tyent India",
+      createdAt: "2026-12-24T00:00:00.000Z",
+    },
     {
       slug: "alkaline-ro-vs-ionized-water",
       title: "Ionized Hydrogen-Rich Alkaline Water or Just Alkaline RO Water? Don't Be Misled",
@@ -100,8 +115,7 @@ const Page = async () => {
   return (
   <div>
     <div className="container" style={{overflow:'hidden'}}>
-
-      
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Blogs" }]} />
     <div className="section-spacing">
       {sortedBlogs.length > 0 ? (
           <PaginationData data={sortedBlogs} itemsPerPage={blogsPerPage} />

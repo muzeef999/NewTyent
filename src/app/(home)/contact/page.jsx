@@ -8,6 +8,7 @@ import ServiceRequest from "@/asserts/contact/ServiceRequest.webp";
 import Image from "next/image";
 import contactUsBanner from "@/asserts/contactUsBanner.png";
 import Link from "next/link";
+import Breadcrumb from "@/app/(home)/compoents/Breadcrumb";
 import { locationsData } from "@/app/(home)/contact/locationData.js";
 import mobileBannerWeb from "@/asserts/mobilecontactbanner.jpg";
 import webBannerWeb from "@/asserts/webcontactbanner.jpg"
@@ -115,6 +116,7 @@ const Page = () => {
         </div>
 
         <Container>
+          <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Contact Us" }]} />
           <div
             className="contact-toolbar d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4"
             data-aos="fade-down"

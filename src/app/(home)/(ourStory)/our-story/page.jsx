@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Breadcrumb from "@/app/(home)/compoents/Breadcrumb";
 export const metadata = {
   title: "About Tyent India and Medilight: Story and Mission",
   description: "Know Tyent India's story: Medilight Pvt. Ltd. brings hydrogen-rich water ionizers to India with 73+ branches. Read our mission.",
@@ -35,7 +36,7 @@ const OurStory = () => {
 
   return (
     <div className="container">
-      <br />
+      <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Our Story" }]} />
       <div className="text-center position-relative pb-2">
         <span className="bg-heading-text-two-main">Tyent & Medilight</span>
         <h1 className="fw-bold subtitle-tight mb-5">Advancing Preventive Health Through Water</h1>

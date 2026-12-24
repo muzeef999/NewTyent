@@ -242,6 +242,24 @@ const FormOnly = ({ onClose }) => {
                 <span>Experience Tyent with a <strong>live demo</strong> at your doorstep.</span>
               </p>
             </div>
+
+            {/* Badge */}
+            <span className={styles.demoBadge}>FREE HOME DEMO</span>
+
+            {/* Title */}
+            <h3 className={styles.headerTitle}>
+              Experience <span className={styles.highlight}>Tyent water</span> in your own kitchen
+            </h3>
+            <p className={styles.headerSub}>A Tyent expert will show you all 7 water types, at no cost.</p>
+          </div>
+          <div className={styles.headerImg}>
+            <Image
+              src="/explore/nmp5-collection.webp"
+              alt="Tyent NMP-7"
+              width={120}
+              height={150}
+              className={styles.productImg}
+            />
           </div>
         </div>
       ) : (

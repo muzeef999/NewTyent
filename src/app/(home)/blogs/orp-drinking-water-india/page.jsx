@@ -2,6 +2,7 @@ import { formatDistanceToNow } from "date-fns";
 import { Col, Row } from "react-bootstrap";
 import Link from "next/link";
 import AuthorCard from "../[slug]/AuthorCard";
+import BlogNavigation from "../BlogNavigation";
 
 const recentBlogsData = [
   {
@@ -197,6 +198,7 @@ export default async function BlogPost() {
           </div>
 
           <AuthorCard authorKey="dr-srinivasa-yadav-kandula" />
+          <BlogNavigation currentSlug="orp-drinking-water-india" />
         </Col>
 
         <Col md={4}>

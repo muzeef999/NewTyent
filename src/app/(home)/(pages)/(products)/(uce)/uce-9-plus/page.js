@@ -1,4 +1,5 @@
 import ProductSection from "@/app/(home)/compoents/(products)/ProductSection";
+import Breadcrumb from "@/app/(home)/compoents/Breadcrumb";
 import Certifications from "@/app/(home)/compoents/Certifications";
 import React from "react";
 import { Col, Container, Row, Table } from "react-bootstrap";
@@ -211,6 +212,15 @@ const page = () => {
     },
   ];
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tyent.co.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Tyent UCE-9 Plus", "item": "https://www.tyent.co.in/uce-9-plus" }
+    ]
+  };
+
   const productSchema = {
     "@context": "https://schema.org/",
     "@type": "Product",
@@ -237,12 +247,16 @@ const page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
      <h1 style={{ position: "absolute", width: "1px", height: "1px", padding: 0, margin: "-1px", overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 }}>Elevate Your Kitchen with Tyent UCE</h1>
 
     <div>
-     
       <Container>
+        <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Tyent UCE-9 Plus" }]} />
         <div className="section-spacing">
           <ProductSection products={products} specifications={specifications} />
         </div>

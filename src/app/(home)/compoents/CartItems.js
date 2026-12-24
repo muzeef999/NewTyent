@@ -42,7 +42,7 @@ const CartItems = ({ products, handleQtyChange, updatingProduct, deleteProduct }
                   borderRadius: "20px",
                   border: "1px solid #000",
                 }}
-                alt="product image"
+                alt={item.productName}
                 width={100}
                 height={100}
                 src={modelImageMap[item.productName]}

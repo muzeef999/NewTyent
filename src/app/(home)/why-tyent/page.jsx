@@ -15,6 +15,7 @@ import design from "@/asserts/whyTent/design.webp";
 import Certified from "@/asserts/whyTent/Certified.webp";
 import display from "@/asserts/whyTent/display.webp";
 import plateSurfaceArea from "@/asserts/whyTent/plateSurfaceArea.webp";
+import Breadcrumb from "@/app/(home)/compoents/Breadcrumb";
 
 
 import why from "@/asserts/whyTyeny.png";
@@ -248,7 +249,7 @@ const Page = async () => {
       /> */}
 
         <div className="container">
-          <br />
+          <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Why Tyent" }]} />
           <div className="text-center position-relative">
             <div className="text-center mb-2">
               <h1 className="bg-heading-text-two-main">Trusted Worldwide</h1>

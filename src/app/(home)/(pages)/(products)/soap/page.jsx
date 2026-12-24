@@ -14,6 +14,7 @@ const page = () => {
   const products = [
     {
       src: [soap],
+      alt: "Tyent soap",
     },
   ];
 
