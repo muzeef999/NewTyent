@@ -3,6 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "@/app/style/AppBar.css";
 import { Poppins } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Script from "next/script";
 import ClientComponent from "./(pages)/ClientComponent";
 import Footer from "./compoents/Footer"; // ✅ correct import
 import LocalBusinessSchema from "./compoents/LocalBusinessSchema";
